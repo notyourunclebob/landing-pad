@@ -14,6 +14,11 @@ CREATE TABLE `tblCategory` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+INSERT INTO `tblCategory` (`id`, `category`) VALUES
+(1,	'Tehcnology'),
+(2,	'School'),
+(3,	'Play'),
+(4,	'Data');
 
 DROP TABLE IF EXISTS `tblLinks`;
 CREATE TABLE `tblLinks` (
@@ -25,4 +30,4 @@ CREATE TABLE `tblLinks` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 
--- 2025-12-01 21:11:58 UTC
+-- 2025-12-01 21:43:17 UTC

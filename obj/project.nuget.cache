@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "dgSpecHash": "8ew0e65wb8A=",
-  "success": false,
+  "dgSpecHash": "az1Cjn17PxE=",
+  "success": true,
   "projectFilePath": "C:\\Users\\jwuti\\OneDrive\\Desktop\\web-application-project-3-notyourunclebob\\web-application-project-3-notyourunclebob.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\jwuti\\.nuget\\packages\\dotnetenv\\3.1.1\\dotnetenv.3.1.1.nupkg.sha512",
@@ -78,9 +78,9 @@
     "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.codeanalysis.workspaces.msbuild\\4.8.0\\microsoft.codeanalysis.workspaces.msbuild.4.8.0.nupkg.sha512",
     "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.diasymreader\\2.0.0\\microsoft.diasymreader.2.0.0.nupkg.sha512",
     "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.dotnet.scaffolding.shared\\9.0.0\\microsoft.dotnet.scaffolding.shared.9.0.0.nupkg.sha512",
-    "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.0\\microsoft.entityframeworkcore.9.0.0.nupkg.sha512",
-    "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\9.0.0\\microsoft.entityframeworkcore.abstractions.9.0.0.nupkg.sha512",
-    "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\9.0.0\\microsoft.entityframeworkcore.analyzers.9.0.0.nupkg.sha512",
+    "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore\\9.0.11\\microsoft.entityframeworkcore.9.0.11.nupkg.sha512",
+    "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\9.0.11\\microsoft.entityframeworkcore.abstractions.9.0.11.nupkg.sha512",
+    "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\9.0.11\\microsoft.entityframeworkcore.analyzers.9.0.11.nupkg.sha512",
     "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore.design\\9.0.11\\microsoft.entityframeworkcore.design.9.0.11.nupkg.sha512",
     "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\9.0.11\\microsoft.entityframeworkcore.relational.9.0.11.nupkg.sha512",
     "C:\\Users\\jwuti\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\9.0.11\\microsoft.entityframeworkcore.tools.9.0.11.nupkg.sha512",
@@ -218,17 +218,5 @@
     "C:\\Users\\jwuti\\.nuget\\packages\\system.xml.readerwriter\\4.3.0\\system.xml.readerwriter.4.3.0.nupkg.sha512",
     "C:\\Users\\jwuti\\.nuget\\packages\\system.xml.xdocument\\4.3.0\\system.xml.xdocument.4.3.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1605",
-      "level": "Error",
-      "message": "Warning As Error: Detected package downgrade: Microsoft.EntityFrameworkCore from 9.0.11 to 9.0.0. Reference the package directly from the project to select a different version. \r\n web-application-project-3-notyourunclebob -> Microsoft.AspNetCore.Identity.EntityFrameworkCore 9.0.11 -> Microsoft.EntityFrameworkCore.Relational 9.0.11 -> Microsoft.EntityFrameworkCore (>= 9.0.11) \r\n web-application-project-3-notyourunclebob -> Microsoft.EntityFrameworkCore (>= 9.0.0)",
-      "projectPath": "C:\\Users\\jwuti\\OneDrive\\Desktop\\web-application-project-3-notyourunclebob\\web-application-project-3-notyourunclebob.csproj",
-      "filePath": "C:\\Users\\jwuti\\OneDrive\\Desktop\\web-application-project-3-notyourunclebob\\web-application-project-3-notyourunclebob.csproj",
-      "libraryId": "Microsoft.EntityFrameworkCore",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    }
-  ]
+  "logs": []
 }

@@ -1,0 +1,48 @@
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-inmq3n2tao] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-inmq3n2tao] {
+  color: #0077cc;
+}
+
+.btn-primary[b-inmq3n2tao] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-inmq3n2tao], .nav-pills .show > .nav-link[b-inmq3n2tao] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-inmq3n2tao] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-inmq3n2tao] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-inmq3n2tao] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-inmq3n2tao] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-inmq3n2tao] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
