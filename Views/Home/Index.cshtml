@@ -1,6 +1,31 @@
 ﻿@model IEnumerable<Permalinks>;
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center mb-2">
+    <h1 class="display-4 fw-bold">Launch_Pad.</h1>
+</div>
+<div class="row w-100">
+
+    @foreach (var category in ViewBag.categories){
+        <div class="col">
+            <div class="border-bottom text-center">
+                <h3>@category.category</h3>
+            </div>
+
+            <div class="border-bottom">
+                @foreach (var permalink in Model){
+                    if ( permalink.categoryId == category.id && permalink.pinned == 1) {
+                        <div><img src="https://www.google.com/s2/favicons?domain_url=@permalink.permalink"/> <a href="@permalink.permalink">@permalink.permalink</a></div>
+                    }
+                }
+            </div>
+
+            <div>
+                @foreach (var permalink in Model){
+                    if ( permalink.categoryId == category.id && permalink.pinned != 1) {
+                        <div><img src="https://www.google.com/s2/favicons?domain_url=@permalink.permalink"/> <a href="@permalink.permalink">@permalink.permalink</a></div>
+                    }
+                }
+            </div>
+        </div>
+    }
 </div>
