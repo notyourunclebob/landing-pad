@@ -1,0 +1,29 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace web_application_project_3_notyourunclebob.Models {
+
+    public class Permalinks
+    {
+        [Key]
+        public int id { get; set; }
+
+        [Required]
+        [MaxLength(200)]
+        public string permalink { get; set; }
+
+        [Required]
+        public int categoryId { get; set; }
+
+        public int pinned { get; set; }
+    }
+
+    public class Categories
+    {
+        [Key]
+        public int id { get; set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string category { get; set; }
+    }
+}

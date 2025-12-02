@@ -2,6 +2,7 @@ using DotNetEnv;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using web_application_project_3_notyourunclebob.Areas.Identity.Data;
+using web_application_project_3_notyourunclebob.Data;
 
 Env.Load();
 
@@ -11,9 +12,28 @@ var serverVersion = ServerVersion.AutoDetect(connectionString);
 
 var builder = WebApplication.CreateBuilder(args);
 
+// db variables for Identity
 builder.Services.AddDbContext<Auth>(options => options.UseMySql(connectionString, serverVersion));
 
 builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfirmedAccount = false).AddEntityFrameworkStores<Auth>();
+
+// db variables for tblPermalinks
+builder.Services.AddDbContext<PermalinksContext>(options =>
+{
+    options.UseMySql(
+        Env.GetString("CONNECTION_STRING"),
+        ServerVersion.AutoDetect(Env.GetString("CONNECTION_STRING"))
+    );
+});
+
+// db variables for tblCategories
+builder.Services.AddDbContext<CategoriesContext>(options =>
+{
+    options.UseMySql(
+        Env.GetString("CONNECTION_STRING"),
+        ServerVersion.AutoDetect(Env.GetString("CONNECTION_STRING"))
+    );
+});
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
