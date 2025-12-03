@@ -3,14 +3,19 @@
 <div class="row w-100">
 
     @foreach (var category in ViewBag.categories){
-        <div class="col">
+        <div class="col mt-3">
             <div class="d-flex align-items-center border-bottom">
                 <h3 class="me-1">@category.category</h3>
                 @if (User.Identity != null && User.Identity.IsAuthenticated){
                     <a class="bg-warning px-2 py-1 me-1 rounded-1">
                         <i class="bi bi-plus-lg text-body-secondary"></i>
                     </a>
-                    <a class="bg-warning px-2 py-1 rounded-1">
+                    <a 
+                        class="bg-warning px-2 py-1 rounded-1"
+                        asp-controller="Admin"
+                        asp-action="EditCategory"
+                        asp-route-categoryId="@category.id"
+                    >
                         <i class="bi bi-pencil text-body-secondary"></i>
                     </a>
                 }
@@ -21,7 +26,10 @@
                     if ( permalink.categoryId == category.id && permalink.pinned == 1) {
                         <div class="d-flex align-items-center my-2">
                             @if (User.Identity != null && User.Identity.IsAuthenticated){
-                                <a class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary">
+                                <a 
+                                    class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary"
+
+                                >
                                     <i class="bi bi-pencil"></i>
                                 </a>
                                 <a class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary">

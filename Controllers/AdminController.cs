@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using web_application_project_3_notyourunclebob.Data;
 using web_application_project_3_notyourunclebob.Models;
 
@@ -27,6 +28,24 @@ public class AdminController : Controller
         ViewBag.categories = categoriesList;
 
         return View(_permalinksContext.tblPermalinks.ToList());
+    }
+
+    [Route("Admin/EditCategory/{categoryId:int}")]
+    public IActionResult EditCategory(Categories categories, int categoryId)
+    {
+        categories.id = categoryId;
+        categories.category = _categoriesContext.tblCategories.Where(c =>c.id == categoryId).Select(c => c.category).First();
+
+        return View("EditCategory", categories);
+    }
+
+    [HttpPost]
+    public IActionResult EditCategorySubmit(Categories categories)
+    {
+        _categoriesContext.tblCategories.Where(c => c.id == categories.id).ExecuteUpdate(set => set.SetProperty(row => row.category, categories.category));
+        _categoriesContext.SaveChanges();
+
+        return RedirectToAction("Index");
     }
 
 }
