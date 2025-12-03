@@ -18,22 +18,10 @@ builder.Services.AddDbContext<Auth>(options => options.UseMySql(connectionString
 builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfirmedAccount = false).AddEntityFrameworkStores<Auth>();
 
 // db variables for tblPermalinks
-builder.Services.AddDbContext<PermalinksContext>(options =>
-{
-    options.UseMySql(
-        Env.GetString("CONNECTION_STRING"),
-        ServerVersion.AutoDetect(Env.GetString("CONNECTION_STRING"))
-    );
-});
+builder.Services.AddDbContext<PermalinksContext>(options => options.UseMySql(connectionString, serverVersion));
 
 // db variables for tblCategories
-builder.Services.AddDbContext<CategoriesContext>(options =>
-{
-    options.UseMySql(
-        Env.GetString("CONNECTION_STRING"),
-        ServerVersion.AutoDetect(Env.GetString("CONNECTION_STRING"))
-    );
-});
+builder.Services.AddDbContext<CategoriesContext>(options => options.UseMySql(connectionString, serverVersion));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
