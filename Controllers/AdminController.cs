@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using web_application_project_3_notyourunclebob.Data;
 using web_application_project_3_notyourunclebob.Models;
@@ -28,6 +29,7 @@ public class AdminController : Controller
         return View(_permalinksContext.tblPermalinks.ToList());
     }
 
+    // ----------------------------------------------------------- edit category
     [Route("Admin/EditCategory/{categoryId:int}")]
     public IActionResult EditCategory(Categories categories, int categoryId)
     {
@@ -40,16 +42,21 @@ public class AdminController : Controller
     [HttpPost]
     public IActionResult EditCategorySubmit(Categories categories)
     {
-        _categoriesContext.tblCategories.Where(c => c.id == categories.id).ExecuteUpdate(set => set.SetProperty(row => row.category, categories.category));
+        Categories updateCategory = _categoriesContext.tblCategories.Single(c => c.id == categories.id);
+
+        updateCategory.category = categories.category;
+
         _categoriesContext.SaveChanges();
 
         return RedirectToAction("Index", "Home");
     }
 
+    // --------------------------------------------------------------- create link
     [Route("Admin/CreatePermalink/{categoryId:int}")]
     public IActionResult CreatePermalink(Permalinks permalinks, int categoryId)
     {
         ViewBag.category = _categoriesContext.tblCategories.Where(c =>c.id == categoryId).Select(c => c.category).First();
+
         ViewBag.categoryId = categoryId;
 
         return View("CreatePermalink", permalinks);
@@ -63,6 +70,38 @@ public class AdminController : Controller
             permalink = permalinks.permalink, 
             pinned = permalinks.pinned
         });
+
+        _permalinksContext.SaveChanges();
+
+        return RedirectToAction("Index", "Home");
+    }
+
+    // -------------------------------------------------------------- edit link
+    [Route("Admin/EditPermalink/{permalinkId:int}")]
+    public IActionResult EditPermalink(Permalinks permalinks, int permalinkId)
+    {
+        permalinks.id = permalinkId;
+        permalinks = _permalinksContext.tblPermalinks.Where(p =>p.id == permalinkId).First();
+
+        SelectList categoriesList = new(
+            _categoriesContext.tblCategories.ToList(),
+            "id",
+            "category"
+        );
+
+        ViewBag.categories = categoriesList;
+
+        return View("EditPermalink", permalinks);
+    }
+
+    [HttpPost]
+    public IActionResult EditPermalinkSubmit(Permalinks permalinks)
+    {
+        Permalinks updatePermalink = _permalinksContext.tblPermalinks.Single(p => p.id == permalinks.id);
+
+        updatePermalink.categoryId = permalinks.categoryId;
+        updatePermalink.permalink = permalinks.permalink;
+        updatePermalink.pinned = permalinks.pinned;
 
         _permalinksContext.SaveChanges();
 

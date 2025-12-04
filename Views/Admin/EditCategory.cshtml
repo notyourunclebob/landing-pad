@@ -4,7 +4,7 @@
     <h2 class="text-warning">Edit Category</h2>
     <div>Edit selected category data</div>
 
-    <form class="col-sm-3 mt-4" method="post" asp-controller="Admin" asp-action="EditCategorySubmit">
+    <form class="col mt-4" method="post" asp-controller="Admin" asp-action="EditCategorySubmit">
     <input type="hidden" value="@Model.id" asp-for="@Model.id"/>
     <label for="txtCategory">Name</label>
     <input 
