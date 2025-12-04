@@ -7,7 +7,12 @@
             <div class="d-flex align-items-center border-bottom">
                 <h3 class="me-1">@category.category</h3>
                 @if (User.Identity != null && User.Identity.IsAuthenticated){
-                    <a class="bg-warning px-2 py-1 me-1 rounded-1">
+                    <a 
+                        class="bg-warning px-2 py-1 me-1 rounded-1"
+                        asp-controller="Admin"
+                        asp-action="CreatePermalink"
+                        asp-route-categoryId="@category.id"
+                    >
                         <i class="bi bi-plus-lg text-body-secondary"></i>
                     </a>
                     <a 
@@ -23,16 +28,18 @@
 
             <div class="border-bottom">
                 @foreach (var permalink in Model){
-                    if ( permalink.categoryId == category.id && permalink.pinned == 1) {
+                    if ( permalink.categoryId == category.id && permalink.pinned == true ) {
                         <div class="d-flex align-items-center my-2">
                             @if (User.Identity != null && User.Identity.IsAuthenticated){
                                 <a 
                                     class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary"
-
+                                    asp-controller="Admin"
+                                    asp-action="CreatePermalink"
+                                    asp-route-categoryId="@permalink.categoryId"
                                 >
                                     <i class="bi bi-pencil"></i>
                                 </a>
-                                <a class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary">
+                                <a class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary" >
                                     <i class="bi bi-trash3"></i>
                                 </a>
                             }
@@ -47,10 +54,13 @@
 
             <div>
                 @foreach (var permalink in Model){
-                    if ( permalink.categoryId == category.id && permalink.pinned != 1) {
+                    if ( permalink.categoryId == category.id && permalink.pinned != true ) {
                         <div class="d-flex align-items-center my-2">
                             @if (User.Identity != null && User.Identity.IsAuthenticated){
-                                    <a class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary">
+                                    <a 
+                                        class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary"
+                                        asp-route-categoryId="@permalink.categoryId"
+                                    >
                                         <i class="bi bi-pencil"></i>
                                     </a>
                                     <a class="bg-warning px-2 py-1 me-1 rounded-1 text-decoration-none text-body-secondary">

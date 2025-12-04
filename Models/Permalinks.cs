@@ -14,7 +14,7 @@ namespace web_application_project_3_notyourunclebob.Models {
         [Required]
         public int categoryId { get; set; }
 
-        public int pinned { get; set; }
+        public bool pinned { get; set; } 
     }
 
     public class Categories

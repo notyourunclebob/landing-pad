@@ -21,9 +21,7 @@ public class AdminController : Controller
 
     public IActionResult Index()
     {
-        List<Categories> categoriesList = new List<Categories>(
-            _categoriesContext.tblCategories.ToList()
-        );
+        List<Categories> categoriesList = [.. _categoriesContext.tblCategories.ToList()];
 
         ViewBag.categories = categoriesList;
 
@@ -45,7 +43,30 @@ public class AdminController : Controller
         _categoriesContext.tblCategories.Where(c => c.id == categories.id).ExecuteUpdate(set => set.SetProperty(row => row.category, categories.category));
         _categoriesContext.SaveChanges();
 
-        return RedirectToAction("Index");
+        return RedirectToAction("Index", "Home");
+    }
+
+    [Route("Admin/CreatePermalink/{categoryId:int}")]
+    public IActionResult CreatePermalink(Permalinks permalinks, int categoryId)
+    {
+        ViewBag.category = _categoriesContext.tblCategories.Where(c =>c.id == categoryId).Select(c => c.category).First();
+        ViewBag.categoryId = categoryId;
+
+        return View("CreatePermalink", permalinks);
+    }
+
+    [HttpPost]
+    public IActionResult SubmitCreatePermalink(Permalinks permalinks)
+    {
+        _permalinksContext.Add(new Permalinks { 
+            categoryId = permalinks.categoryId, 
+            permalink = permalinks.permalink, 
+            pinned = permalinks.pinned
+        });
+
+        _permalinksContext.SaveChanges();
+
+        return RedirectToAction("Index", "Home");
     }
 
 }
