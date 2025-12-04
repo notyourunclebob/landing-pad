@@ -8,18 +8,16 @@ namespace web_application_project_3_notyourunclebob.Controllers;
 public class HomeController : Controller
 {
     private PermalinksContext _permalinksContext;
-    private CategoriesContext _categoriesContext;
 
-    public HomeController(PermalinksContext permalinksContext, CategoriesContext categoriesContext)
+    public HomeController(PermalinksContext permalinksContext)
     {
         _permalinksContext = permalinksContext;
-        _categoriesContext = categoriesContext;
     }
 
     public IActionResult Index()
     {
         List<Categories> categoriesList = new List<Categories>(
-            _categoriesContext.tblCategories.ToList()
+            _permalinksContext.tblCategories.ToList()
         );
 
         ViewBag.categories = categoriesList;

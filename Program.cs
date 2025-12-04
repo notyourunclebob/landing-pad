@@ -20,9 +20,6 @@ builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfi
 // db variables for tblPermalinks
 builder.Services.AddDbContext<PermalinksContext>(options => options.UseMySql(connectionString, serverVersion));
 
-// db variables for tblCategories
-builder.Services.AddDbContext<CategoriesContext>(options => options.UseMySql(connectionString, serverVersion));
-
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 

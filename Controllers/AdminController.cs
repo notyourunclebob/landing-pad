@@ -12,17 +12,15 @@ namespace web_application_project_3_notyourunclebob.Controllers;
 public class AdminController : Controller
 {
     private PermalinksContext _permalinksContext;
-    private CategoriesContext _categoriesContext;
 
-    public AdminController(PermalinksContext permalinksContext, CategoriesContext categoriesContext)
+    public AdminController(PermalinksContext permalinksContext)
     {
         _permalinksContext = permalinksContext;
-        _categoriesContext = categoriesContext;
     }
 
     public IActionResult Index()
     {
-        List<Categories> categoriesList = [.. _categoriesContext.tblCategories.ToList()];
+        List<Categories> categoriesList = [.. _permalinksContext.tblCategories.ToList()];
 
         ViewBag.categories = categoriesList;
 
@@ -33,7 +31,7 @@ public class AdminController : Controller
     [Route("Admin/EditCategory/{categoryId:int}")]
     public IActionResult EditCategory(Categories categories, int categoryId)
     {
-        categories = _categoriesContext.tblCategories.Where(c =>c.id == categoryId).First();
+        categories = _permalinksContext.tblCategories.Where(c =>c.id == categoryId).First();
 
         return View("EditCategory", categories);
     }
@@ -41,11 +39,11 @@ public class AdminController : Controller
     [HttpPost]
     public IActionResult EditCategorySubmit(Categories categories)
     {
-        Categories updateCategory = _categoriesContext.tblCategories.Single(c => c.id == categories.id);
+        Categories updateCategory = _permalinksContext.tblCategories.Single(c => c.id == categories.id);
 
         updateCategory.category = categories.category;
 
-        _categoriesContext.SaveChanges();
+        _permalinksContext.SaveChanges();
 
         return RedirectToAction("Index", "Home");
     }
@@ -54,7 +52,7 @@ public class AdminController : Controller
     [Route("Admin/CreatePermalink/{categoryId:int}")]
     public IActionResult CreatePermalink(Permalinks permalinks, int categoryId)
     {
-        ViewBag.category = _categoriesContext.tblCategories.Where(c =>c.id == categoryId).Select(c => c.category).First();
+        ViewBag.category = _permalinksContext.tblCategories.Where(c =>c.id == categoryId).Select(c => c.category).First();
 
         ViewBag.categoryId = categoryId;
 
@@ -65,7 +63,8 @@ public class AdminController : Controller
     public IActionResult SubmitCreatePermalink(Permalinks permalinks)
     {
         _permalinksContext.Add(new Permalinks { 
-            categoryId = permalinks.categoryId, 
+            categoryId = permalinks.categoryId,
+            label = permalinks.label, 
             permalink = permalinks.permalink, 
             pinned = permalinks.pinned
         });
@@ -82,7 +81,7 @@ public class AdminController : Controller
         permalinks = _permalinksContext.tblPermalinks.Where(p =>p.id == permalinkId).First();
 
         SelectList categoriesList = new(
-            _categoriesContext.tblCategories.ToList(),
+            _permalinksContext.tblCategories.ToList(),
             "id",
             "category"
         );
@@ -99,6 +98,7 @@ public class AdminController : Controller
 
         updatePermalink.categoryId = permalinks.categoryId;
         updatePermalink.permalink = permalinks.permalink;
+        updatePermalink.label = permalinks.label;
         updatePermalink.pinned = permalinks.pinned;
 
         _permalinksContext.SaveChanges();

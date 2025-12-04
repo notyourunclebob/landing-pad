@@ -16,6 +16,15 @@
         disabled
     />
 
+    <label for="txtPermalink">Label</label>
+    <input
+        id="txtPermalink"
+        type="text"
+        class="form-control mb-2"
+        asp-for="@Model.label"
+        maxlength="200" 
+    />
+
     <label for="txtPermalink">Permalink</label>
     <input
         id="txtPermalink"
@@ -35,7 +44,7 @@
     <label for="chkPinned" class="form-check-label">Pin link</label>
 
     <div class="mt-4">
-        <button class="btn btn-warning" asp-controller="Admin" asp-action="SubmitCreatePermalink" type="submit">Edit</button>
+        <button class="btn btn-warning" asp-controller="Admin" asp-action="SubmitCreatePermalink" type="submit">Add</button>
         <a 
             class="btn btn-warning"
             asp-controller="Home"
