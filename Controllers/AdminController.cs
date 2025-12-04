@@ -33,8 +33,7 @@ public class AdminController : Controller
     [Route("Admin/EditCategory/{categoryId:int}")]
     public IActionResult EditCategory(Categories categories, int categoryId)
     {
-        categories.id = categoryId;
-        categories.category = _categoriesContext.tblCategories.Where(c =>c.id == categoryId).Select(c => c.category).First();
+        categories = _categoriesContext.tblCategories.Where(c =>c.id == categoryId).First();
 
         return View("EditCategory", categories);
     }
@@ -80,7 +79,6 @@ public class AdminController : Controller
     [Route("Admin/EditPermalink/{permalinkId:int}")]
     public IActionResult EditPermalink(Permalinks permalinks, int permalinkId)
     {
-        permalinks.id = permalinkId;
         permalinks = _permalinksContext.tblPermalinks.Where(p =>p.id == permalinkId).First();
 
         SelectList categoriesList = new(
@@ -103,6 +101,25 @@ public class AdminController : Controller
         updatePermalink.permalink = permalinks.permalink;
         updatePermalink.pinned = permalinks.pinned;
 
+        _permalinksContext.SaveChanges();
+
+        return RedirectToAction("Index", "Home");
+    }
+
+    // --------------------------------------------------------------------- delete link
+
+    [Route("Admin/DeletePermalink/{permalinkId:int}")]
+    public IActionResult DeletePermalink(Permalinks permalinks, int permalinkId)
+    {
+        permalinks = _permalinksContext.tblPermalinks.Where(p => p.id == permalinkId).First();
+
+        return View("DeletePermalink", permalinks);
+    }
+
+    [HttpPost]
+    public IActionResult SubmitDeletePermalink(Permalinks permalinks)
+    {
+        _permalinksContext.tblPermalinks.Remove(permalinks);
         _permalinksContext.SaveChanges();
 
         return RedirectToAction("Index", "Home");
