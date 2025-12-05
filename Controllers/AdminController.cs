@@ -23,7 +23,7 @@ public class AdminController : Controller
 
         ViewBag.categories = categoriesList;
 
-        return View(_permalinksContext.tblPermalinks.ToList());
+        return View(_permalinksContext.tblPermalinks.OrderBy(p => p.label).ToList());
     }
 
     // ----------------------------------------------------------- edit category

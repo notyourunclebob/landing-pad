@@ -16,13 +16,11 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        List<Categories> categoriesList = new List<Categories>(
-            _permalinksContext.tblCategories.ToList()
-        );
+        List<Categories> categoriesList = [.. _permalinksContext.tblCategories.ToList()];
 
         ViewBag.categories = categoriesList;
 
-        return View(_permalinksContext.tblPermalinks.ToList());
+        return View(_permalinksContext.tblPermalinks.OrderBy(p => p.label).ToList());
     }
 
 }

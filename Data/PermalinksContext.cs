@@ -24,7 +24,7 @@ namespace web_application_project_3_notyourunclebob.Data
                 new Permalinks { id = 6, permalink = "https://en.nextjs.im/docs", label = "NextJs Docs", categoryId = 1, pinned = false},
                 new Permalinks { id = 7, permalink = "https://learn.microsoft.com/en-us", label = "ASP Docs", categoryId = 1, pinned = false},
                 new Permalinks { id = 8, permalink = "https://git-scm.com/docs", label = "Git Docs", categoryId = 1, pinned = false},
-                new Permalinks { id = 9, permalink = "https://github.com", label = "GitHub", categoryId = 4, pinned = true},
+                new Permalinks { id = 9, permalink = "https://github.com", label = "GitHub", categoryId = 1, pinned = true},
                 new Permalinks { id = 10, permalink = "https://developer.gimp.org", label = "GIMP Development", categoryId = 1, pinned = false},
                 new Permalinks { id = 11, permalink = "https://mesonbuild.com", label = "Menson build system", categoryId = 1, pinned = false},
                 new Permalinks { id = 12, permalink = "https://docs.docker.com", label = "Docker Docs", categoryId = 1, pinned = false},
