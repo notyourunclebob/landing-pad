@@ -74,11 +74,7 @@ namespace web_application_project_3_notyourunclebob.Migrations.Permalinks
                     { 6, 1, "NextJs Docs", "https://en.nextjs.im/docs", false },
                     { 7, 1, "ASP Docs", "https://learn.microsoft.com/en-us", false },
                     { 8, 1, "Git Docs", "https://git-scm.com/docs", false },
-<<<<<<< HEAD
-                    { 9, 4, "GitHub", "https://github.com", true },
-=======
                     { 9, 1, "GitHub", "https://github.com", true },
->>>>>>> AdminForms
                     { 10, 1, "GIMP Development", "https://developer.gimp.org", false },
                     { 11, 1, "Menson build system", "https://mesonbuild.com", false },
                     { 12, 1, "Docker Docs", "https://docs.docker.com", false },
