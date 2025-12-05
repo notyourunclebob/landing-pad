@@ -1,0 +1,55 @@
+@model Permalinks;
+
+<div class="row">
+    <h2 class="text-info">Edit Link</h2>
+    <div>Edit selected link data</div>
+
+    <form class="col-6 mt-4" method="post" asp-controller="Admin" asp-action="EditPermalinkSubmit">
+    <input type="hidden" asp-for="@Model.id"/>
+
+    <label for="lstCategory">Category</label>
+    <div>
+        <select 
+            id="lstCategory"
+            class="btn border dropdown-toggle mb-2"
+            asp-items="ViewBag.categories"
+            asp-for="@Model.categoryId"        
+        ></select>
+    </div>
+
+    <label for="label">Label</label>
+    <span asp-validation-for="@Model.label" class="text-danger"></span>
+    <input
+        id="label"
+        type="text"
+        class="form-control mb-2"
+        asp-for="@Model.label"
+    />    
+
+    <label for="txtPermalink">Permalink</label>
+    <span asp-validation-for="@Model.permalink" class="text-danger"></span>
+    <input 
+        id="txtPermalink" 
+        type="text"
+        class="form-control mb-2"
+        asp-for="@Model.permalink"
+    />
+
+    <input 
+        id="chkPinned"
+        type="checkbox"
+        class="form-check-input"
+        asp-for="@Model.pinned"
+    />
+    <label for="chkPinned" class="form-check-label">Pin link</label>
+
+    <div class="mt-4">
+        <button class="btn btn-warning" asp-controller="Admin" asp-action="EditPermalinkSubmit" type="submit">Edit</button>
+        <a 
+            class="btn btn-warning"
+            asp-controller="Home"
+            asp-action="Index"
+        >Cancel</a>
+    </div>
+    </form>
+</div>

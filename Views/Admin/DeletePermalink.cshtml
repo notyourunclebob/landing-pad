@@ -1,0 +1,24 @@
+@model Permalinks;
+
+<div class="row">
+    <h2 class="text-info">Delete Link</h2>
+    <div>Are you sure you want to delete this link?</div>
+
+    <form class="col-6 mt-4" method="post" asp-controller="Admin" asp-action="SubmitDeletePermalink">
+    <input type="hidden" value="@Model.id" asp-for="@Model.id"/>
+
+    <div>
+        <img src="https://www.google.com/s2/favicons?domain_url=@Model.permalink" alt="@Model.permalink favicon">
+        <span class="fs-4">@Model.label | @Model.permalink</span>
+    </div>
+
+    <div class="mt-4">
+        <button class="btn btn-warning" asp-controller="Admin" asp-action="SubmitDeletePermalink" type="submit">Delete</button>
+        <a 
+            class="btn btn-warning"
+            asp-controller="Home"
+            asp-action="Index"
+        >Cancel</a>
+    </div>
+    </form>
+</div>
