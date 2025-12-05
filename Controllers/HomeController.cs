@@ -1,31 +1,26 @@
-using System.Diagnostics;
+using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc;
+using web_application_project_3_notyourunclebob.Data;
 using web_application_project_3_notyourunclebob.Models;
 
 namespace web_application_project_3_notyourunclebob.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
+    private PermalinksContext _permalinksContext;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(PermalinksContext permalinksContext)
     {
-        _logger = logger;
+        _permalinksContext = permalinksContext;
     }
 
     public IActionResult Index()
     {
-        return View();
+        List<Categories> categoriesList = [.. _permalinksContext.tblCategories.ToList()];
+
+        ViewBag.categories = categoriesList;
+
+        return View(_permalinksContext.tblPermalinks.OrderBy(p => p.label).ToList());
     }
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-    }
 }
