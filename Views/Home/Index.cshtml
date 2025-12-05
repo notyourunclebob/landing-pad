@@ -1,9 +1,9 @@
 ﻿@model IEnumerable<Permalinks>;
 
-<div class="row w-100">
+<div class="row">
 
     @foreach (var category in ViewBag.categories){
-        <div class="col mt-3">
+        <div class="col-lg-3 mt-3">
             <div class="d-flex align-items-center border-bottom">
                 <h3 class="me-1">@category.category</h3>
                 @if (User.Identity != null && User.Identity.IsAuthenticated){
