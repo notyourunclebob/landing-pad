@@ -157,7 +157,7 @@ namespace web_application_project_3_notyourunclebob.Migrations.Permalinks
                         new
                         {
                             id = 9,
-                            categoryId = 4,
+                            categoryId = 1,
                             label = "GitHub",
                             permalink = "https://github.com",
                             pinned = true
