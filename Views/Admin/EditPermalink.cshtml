@@ -5,31 +5,40 @@
     <div>Edit selected link data</div>
 
     <form class="col mt-4" method="post" asp-controller="Admin" asp-action="EditPermalinkSubmit">
-    <input type="hidden" value="@Model.id" asp-for="@Model.id"/>
+    <input type="hidden" asp-for="@Model.id"/>
 
     <label for="lstCategory">Category</label>
-    <select 
-        id="lstCategory"
+    <div>
+        <select 
+            id="lstCategory"
+            class="btn border dropdown-toggle mb-2"
+            asp-items="ViewBag.categories"
+            asp-for="@Model.categoryId"        
+        ></select>
+    </div>
+
+    <label for="label">Label</label>
+    <span asp-validation-for="@Model.label" class="text-danger"></span>
+    <input
+        id="label"
+        type="text"
         class="form-control mb-2"
-        asp-items="ViewBag.categories"
-        asp-for="@Model.categoryId"        
-    ></select>
+        asp-for="@Model.label"
+    />    
 
     <label for="txtPermalink">Permalink</label>
+    <span asp-validation-for="@Model.permalink" class="text-danger"></span>
     <input 
         id="txtPermalink" 
         type="text"
         class="form-control mb-2"
-        value="@Model.permalink"
         asp-for="@Model.permalink"
-        maxlength="200"
     />
 
     <input 
         id="chkPinned"
         type="checkbox"
         class="form-check-input"
-        value="true"
         asp-for="@Model.pinned"
     />
     <label for="chkPinned" class="form-check-label">Pin link</label>

@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -31,14 +30,19 @@ public class AdminController : Controller
     [Route("Admin/EditCategory/{categoryId:int}")]
     public IActionResult EditCategory(Categories categories, int categoryId)
     {
+        // this is needed to prevent validation triggering on page render
+        ModelState.Clear();
+
         categories = _permalinksContext.tblCategories.Where(c =>c.id == categoryId).First();
 
-        return View("EditCategory", categories);
+        return View(categories);
     }
 
     [HttpPost]
     public IActionResult EditCategorySubmit(Categories categories)
     {
+        if (!ModelState.IsValid) return View("EditCategory",categories);   
+
         Categories updateCategory = _permalinksContext.tblCategories.Single(c => c.id == categories.id);
 
         updateCategory.category = categories.category;
@@ -52,16 +56,23 @@ public class AdminController : Controller
     [Route("Admin/CreatePermalink/{categoryId:int}")]
     public IActionResult CreatePermalink(Permalinks permalinks, int categoryId)
     {
-        ViewBag.category = _permalinksContext.tblCategories.Where(c =>c.id == categoryId).Select(c => c.category).First();
+        ModelState.Clear();
 
-        ViewBag.categoryId = categoryId;
+        ViewBag.category = _permalinksContext.tblCategories.Where(c =>c.id == categoryId).First();
 
-        return View("CreatePermalink", permalinks);
+        return View(permalinks);
     }
 
     [HttpPost]
     public IActionResult SubmitCreatePermalink(Permalinks permalinks)
     {
+        if (!ModelState.IsValid)
+        {
+            // saves categoryId in the view bag to be used in CreatePermalink
+            ViewBag.categories = _permalinksContext.tblCategories.Where(c =>c.id == permalinks.categoryId).First();
+            return View("CreatePermalink",permalinks);
+        }
+        
         _permalinksContext.Add(new Permalinks { 
             categoryId = permalinks.categoryId,
             label = permalinks.label, 
@@ -78,6 +89,8 @@ public class AdminController : Controller
     [Route("Admin/EditPermalink/{permalinkId:int}")]
     public IActionResult EditPermalink(Permalinks permalinks, int permalinkId)
     {
+        ModelState.Clear();
+
         permalinks = _permalinksContext.tblPermalinks.Where(p =>p.id == permalinkId).First();
 
         SelectList categoriesList = new(
@@ -94,6 +107,8 @@ public class AdminController : Controller
     [HttpPost]
     public IActionResult EditPermalinkSubmit(Permalinks permalinks)
     {
+        if (!ModelState.IsValid)return View("EditPermalink",permalinks);
+
         Permalinks updatePermalink = _permalinksContext.tblPermalinks.Single(p => p.id == permalinks.id);
 
         updatePermalink.categoryId = permalinks.categoryId;

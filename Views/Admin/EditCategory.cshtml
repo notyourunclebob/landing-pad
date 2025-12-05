@@ -4,9 +4,12 @@
     <h2 class="text-warning">Edit Category</h2>
     <div>Edit selected category data</div>
 
-    <form class="col mt-4" method="post" asp-controller="Admin" asp-action="EditCategorySubmit">
+    <form class="col mt-4" method="post">
+
     <input type="hidden" value="@Model.id" asp-for="@Model.id"/>
+
     <label for="txtCategory">Name</label>
+    <span asp-validation-for="@Model.category" class="text-danger"></span>
     <input 
         type="text" 
         class="form-control"

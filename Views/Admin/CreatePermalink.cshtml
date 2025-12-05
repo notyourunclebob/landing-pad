@@ -4,41 +4,41 @@
     <h2 class="text-warning">Add Link</h2>
     <div>Enter data for new link</div>
 
-    <form class="col mt-4" method="post" asp-controller="Admin" asp-action="SubmitCreatePermalink">
-    <input type="hidden" value="@ViewBag.categoryId" asp-for="@Model.categoryId"/>
+    <form class="col mt-4" method="post">
+
+    <input type="hidden" value="@ViewBag.category.id" asp-for="@Model.categoryId"/>
 
     <label for="txtCategory">Category</label>
     <input 
         id="txtCategory"
         type="text"
         class="form-control mb-2"
-        value="@ViewBag.category"
+        value="@ViewBag.category.category"
         disabled
     />
 
-    <label for="txtPermalink">Label</label>
+    <label for="label">Label</label>
+    <span asp-validation-for="@Model.label" class="text-danger"></span>
     <input
-        id="txtPermalink"
+        id="label"
         type="text"
         class="form-control mb-2"
         asp-for="@Model.label"
-        maxlength="200" 
     />
 
     <label for="txtPermalink">Permalink</label>
+    <span asp-validation-for="@Model.permalink" class="text-danger"></span>
     <input
         id="txtPermalink"
         type="text"
         class="form-control mb-2"
-        asp-for="@Model.permalink"
-        maxlength="200" 
+        asp-for="@Model.permalink" 
     />
 
     <input 
         id="chkPinned"
         type="checkbox"
         class="form-check-input"
-        value="true"
         asp-for="@Model.pinned"
     />
     <label for="chkPinned" class="form-check-label">Pin link</label>

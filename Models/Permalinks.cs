@@ -10,14 +10,14 @@ namespace web_application_project_3_notyourunclebob.Models {
         [Required]
         [Url]
         [MaxLength(200)]
-        public string permalink { get; set; }
+        public string? permalink { get; set; }
 
         [Required]
         [MaxLength(50)]
-        public string label { get; set; }
+        public string? label { get; set; }
 
         [Required]
-        public int categoryId { get; set; }
+        public int? categoryId { get; set; }
 
         public bool pinned { get; set; }
 
@@ -30,7 +30,7 @@ namespace web_application_project_3_notyourunclebob.Models {
 
         [Required]
         [MaxLength(50)]
-        public string category { get; set; }
+        public string? category { get; set; }
 
     }
 }
