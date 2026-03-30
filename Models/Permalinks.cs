@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace web_application_project_3_notyourunclebob.Models {
+namespace web_application_project_3_notyourunclebob.Models
+{
 
     public class Permalinks
     {
@@ -17,6 +19,7 @@ namespace web_application_project_3_notyourunclebob.Models {
         public string? label { get; set; }
 
         [Required]
+        [ForeignKey(nameof(Categories))]
         public int? categoryId { get; set; }
 
         public bool pinned { get; set; }
